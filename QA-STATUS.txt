@@ -1,0 +1,51 @@
+AYAN MOVERS & PACKERS — BUILD 2 QA STATUS
+Build date: 2026-12-09
+
+Source inspection performed:
+- Opened the previously supplied Ayan_Movers_Packers_Project_With_Supabase_Schema.zip.
+- Inspected public pages, CSS, browser JavaScript, admin dashboard, Supabase schema, Netlify Functions, package configuration and README.
+- Existing project contained a homepage and basic secondary pages, an Admin Dashboard shell, a partly implemented Owner/Editor post workflow, enquiry form, storage upload, and Netlify functions. Supabase browser settings were placeholders; the browser client was not connected to Netlify environment variables.
+- Existing Arabic support was only a single Arabic landing page. Existing media library list and staff user management were incomplete. Public services, offers and gallery were not fully connected to the database.
+
+Build 2 changes:
+- Added a Netlify public-config function. It returns only Supabase URL + anon/publishable key and optional public tracking/profile IDs. It never returns the service-role key.
+- Added a shared browser Supabase client module that reads the safe config endpoint.
+- Connected public quote form to Supabase; blank moving date is sent as NULL; success/error states are handled.
+- Added dynamic public contact settings, service catalogue, offers block, blog lists/articles, gallery media and clean blog slug redirects.
+- Reworked Admin Dashboard JavaScript for login, Owner/Editor checks, post lifecycle, enquiry status, media uploads, service management, offers management, public contact settings and staff list/invite/remove.
+- Added Owner-only staff removal server endpoint behaviour. The function prevents self-removal and prevents removing Owner profiles.
+- Added image/video media library with copy URL and Owner-only delete.
+- Added English shared navigation/footer and Arabic RTL pages for the public site, including service details, quote form, blog, contact, gallery, privacy and terms.
+- Added timed offers using a new additive migration: supabase/migrations/002_offers.sql. The original schema is not to be re-run.
+- Added dynamic sitemap function, clean blog URL redirects, optional analytics/ads/social settings, WhatsApp click event, and share/copy article controls.
+- Updated README with Supabase key locations, Netlify environment variable names, safe deployment and live QA instructions.
+
+Static checks performed in this environment:
+- `npm run build` passed: all HTML local href/src references resolved; JavaScript and Netlify Function syntax checks passed; required application files present.
+- Supabase service-role key reference scan: no service-role key or secret placed under public/.
+- JSON package configuration parsed.
+- Netlify TOML syntax parsed.
+- ZIP archive integrity verified after packaging.
+
+User-reported external setup:
+- User reports the base Supabase schema executed successfully.
+- User reports the Owner account was created.
+- User reports the site-media bucket is available.
+- These facts have not been independently queried against the live Supabase project.
+
+Still requires user account/domain configuration and live tests:
+- Run only the additive `supabase/migrations/002_offers.sql` migration to enable the Offers table and dashboard tab.
+- Add Supabase URL + anon/publishable key and server-only service-role key to Netlify environment variables.
+- Confirm the Owner profile row has role='owner'.
+- Configure Supabase Auth Site URL / Redirect URLs and email provider.
+- Configure Resend verified sender for enquiry email notifications.
+- Deploy to Netlify and verify scheduled function support/operation.
+- Replace YOUR-DOMAIN placeholders and connect custom domain/HTTPS.
+- Verify actual Owner/Editor authentication, RLS, storage uploads, public enquiry insert, staff enquiry read/status update, service/offer management, dynamic blog publishing, scheduled publishing, email alerts and tracking events against live services.
+- Test actual mobile devices and browsers; no real-device browser test was performed here.
+- Complete legal review of Privacy Policy and Terms before publication.
+
+Important role constraint:
+- Existing installed RLS allows Editors to create/edit their own drafts only. Only Owner can publish, schedule and delete posts. The UI respects this. Changing Editor publish permissions requires a separate database policy migration.
+
+This package is a static-verified, deployment-prepared application build, not a claim that the live production website has been deployed or end-to-end tested.
